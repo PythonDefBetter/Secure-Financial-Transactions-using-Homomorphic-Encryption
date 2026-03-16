@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Transactions System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007BFF;
+        }
+        form {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        form h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        input[type="submit"] {
+            background: #007BFF;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background: #0056b3;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        .toggle-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .toggle-container button {
+            background: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .toggle-container button:hover {
+            background: #0056b3;
+        }
+        .encrypted-data {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f1f1f1;
+            border: 1px dashed #007BFF;
+            border-radius: 5px;
+            color: #333;
+            font-family: monospace;
+        }
+    </style>
+    <script>
+        function toggleEncryptedData() {
+            const encryptedDataDiv = document.getElementById('encrypted-data');
+            if (encryptedDataDiv.style.display === 'none') {
+                encryptedDataDiv.style.display = 'block';
+            } else {
+                encryptedDataDiv.style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Financial Transactions System</h1>
+
+        <!-- Displaying any success message -->
+{% if message %}
+<div style="text-align: center; margin-top: 20px;">
+    <p style="color: green; font-size: 18px; font-weight: bold;">
+        {{ message | replace("Deposited", "<span style='color: #007BFF;'>Deposited</span>") 
+                   | replace("to Account", "to Account <span style='color: #FF5733;'>") 
+                   | replace(".", ".</span>") | safe }}
+    </p>
+</div>
+{% endif %}
+
+        <!-- Displaying toggle for encrypted data -->
+        {% if encrypted_message %}
+        <div class="toggle-container">
+            <button onclick="toggleEncryptedData()">Toggle Encrypted Data</button>
+            <div id="encrypted-data" class="encrypted-data">
+                {{ encrypted_message }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Displaying any error message -->
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <!-- Form to create a new account -->
+        <form action="/create_account" method="post">
+            <h2>Create Account</h2>
+            <label for="account_id">Account ID:</label>
+            <input type="text" name="account_id" id="account_id" required>
+            <label for="initial_balance">Initial Balance:</label>
+            <input type="text" name="initial_balance" id="initial_balance" required>
+            <input type="submit" value="Create Account">
+        </form>
+
+        <!-- Form to deposit money into an account -->
+        <form action="/deposit" method="post">
+            <h2>Deposit</h2>
+            <label for="deposit_account_id">Account ID:</label>
+            <input type="text" name="account_id" id="deposit_account_id" required>
+            <label for="deposit_amount">Amount:</label>
+            <input type="text" name="amount" id="deposit_amount" required>
+            <input type="submit" value="Deposit">
+        </form>
+
+        <!-- Form to withdraw money from an account -->
+        <form action="/withdraw" method="post">
+            <h2>Withdraw</h2>
+            <label for="withdraw_account_id">Account ID:</label>
+            <input type="text" name="account_id" id="withdraw_account_id" required>
+            <label for="withdraw_amount">Amount:</label>
+            <input type="text" name="amount" id="withdraw_amount" required>
+            <input type="submit" value="Withdraw">
+        </form>
+
+        <!-- Form to transfer money between accounts -->
+        <form action="/transfer" method="post">
+            <h2>Transfer</h2>
+            <label for="source_id">Source Account ID:</label>
+            <input type="text" name="source_id" id="source_id" required>
+            <label for="target_id">Target Account ID:</label>
+            <input type="text" name="target_id" id="target_id" required>
+            <label for="transfer_amount">Amount:</label>
+            <input type="text" name="amount" id="transfer_amount" required>
+            <input type="submit" value="Transfer">
+        </form>
+
+        <!-- Form to check the balance of an account -->
+        <form action="/check_balance" method="post">
+            <h2>Check Balance</h2>
+            <label for="check_account_id">Account ID:</label>
+            <input type="text" name="account_id" id="check_account_id" required>
+            <input type="submit" value="Check Balance">
+        </form>
+    </div>
+</body>
+</html>
